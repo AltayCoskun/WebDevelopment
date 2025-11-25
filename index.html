@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- SEO: meaningful title & description -->
+    <title>Altay — Frontend &amp; Full‑Stack Web Developer | Portfolio</title>
+    <meta name="description" content="Altay's portfolio — frontend and full‑stack projects, skills, and contact. Explore responsive web apps, API work, and accessible design.">
+
+    <!-- Canonical & robots -->
+    <link rel="canonical" href="https://your-site.example/">
+    <meta name="robots" content="index,follow">
+
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:title" content="Altay — Frontend &amp; Full‑Stack Web Developer">
+    <meta property="og:description" content="Portfolio showcasing responsive web apps, API integrations, and accessible UI.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-site.example/">
+    <meta property="og:image" content="https://your-site.example/assets/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Structured data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Altay",
+      "url": "https://your-site.example/",
+      "jobTitle": "Frontend & Full‑Stack Web Developer",
+      "sameAs": []
+    }
+    </script>
+
+    <meta name="author" content="Altay">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <a class="skip-link" href="#main">Skip to main content</a>
+            <h1 class="brand">Altay</h1>
+            <nav class="main-nav" aria-label="Main navigation" role="navigation">
+                <ul class="nav-list">
+                    <li><a href="#about-me">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main id="main" class="site-main">
+        <!-- About Me -->
+        <section id="about-me" class="container about-me" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
+            <p>
+                I'm Altay, a frontend and full‑stack web developer focused on building responsive,
+                accessible, and user-centered applications. I enjoy turning design ideas into
+                performant, maintainable code using modern JavaScript, CSS, and backend APIs.
+            </p>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="container projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Projects</h2>
+            <div class="projects-grid">
+                <article class="project-card" aria-labelledby="proj1-title" tabindex="0">
+                    <figure class="project-figure">
+                        <img src="assets/project1-thumb.jpg" alt="Screenshot of Project One user interface showing dashboard and charts" width="400" height="240">
+                        <figcaption>Project One — UI snapshot</figcaption>
+                    </figure>
+                    <h3 id="proj1-title">Project One</h3>
+                    <p>Responsive single-page app demonstrating component-driven UI and API integration.</p>
+                    <p class="project-links">
+                        <a href="#" class="project-link" rel="noopener noreferrer">View live demo</a>
+                        <a href="#" class="project-link" rel="noopener noreferrer">View source</a>
+                    </p>
+                </article>
+
+                <article class="project-card" aria-labelledby="proj2-title" tabindex="0">
+                    <figure class="project-figure">
+                        <img src="assets/project2-thumb.jpg" alt="Architecture diagram for Project Two showing API, database and client" width="400" height="240">
+                        <figcaption>Project Two — Architecture diagram</figcaption>
+                    </figure>
+                    <h3 id="proj2-title">Project Two</h3>
+                    <p>Full‑stack project with authentication, data persistence, and a RESTful API.</p>
+                    <p class="project-links">
+                        <a href="#" class="project-link" rel="noopener noreferrer">View live demo</a>
+                        <a href="#" class="project-link" rel="noopener noreferrer">View source</a>
+                    </p>
+                </article>
+
+                <!-- Add more project articles as needed -->
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="container skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Skills</h2>
+            <ul class="skills-list" aria-label="Skills list">
+                <li>HTML5 &amp; Semantic Markup</li>
+                <li>CSS3 — Grid &amp; Flexbox</li>
+                <li>JavaScript (ES6+)</li>
+                <li>React &amp; State Management</li>
+                <li>Node.js &amp; Express</li>
+                <li>REST APIs &amp; JSON</li>
+                <li>SQL &amp; NoSQL Databases</li>
+                <li>Testing &amp; CI/CD</li>
+                <li>Accessibility (a11y)</li>
+            </ul>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="container contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <form id="contactForm" action="#" method="post" novalidate aria-describedby="contact-help">
+                <p id="contact-help" class="visually-hidden">Use this form to send me a message. All fields marked required must be completed.</p>
+
+                <div class="form-row">
+                    <label for="name">Name <span aria-hidden="true">*</span></label>
+                    <input id="name" name="name" type="text" required aria-required="true" autocomplete="name">
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email <span aria-hidden="true">*</span></label>
+                    <input id="email" name="email" type="email" required aria-required="true" autocomplete="email">
+                </div>
+
+                <div class="form-row">
+                    <label for="subject">Subject</label>
+                    <input id="subject" name="subject" type="text" autocomplete="off">
+                </div>
+
+                <div class="form-row">
+                    <label for="message">Message <span aria-hidden="true">*</span></label>
+                    <textarea id="message" name="message" rows="6" required aria-required="true"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <button type="submit" class="btn" aria-label="Send message">Send Message</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2025 Altay — Web Developer</p>
+            <nav aria-label="Footer navigation" role="navigation">
+                <ul class="footer-links">
+                    <li><a href="#privacy">Privacy</a></li>
+                    <li><a href="#terms">Terms</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

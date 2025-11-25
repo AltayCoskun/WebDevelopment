@@ -1,0 +1,1173 @@
+/* ========================================
+   CSS Variables
+   ======================================== */
+:root {
+  --max-width: 1100px;
+  --accent: #0a74da;
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --text: #0b1220;
+  --muted: #6b7280;
+  --focus: #ffbf47;
+  --border: #e5e7eb;
+}
+
+/* ========================================
+   Basic Reset & Body Styles
+   ======================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Fallback for browsers that don't support smooth scroll */
+  -webkit-scroll-behavior: smooth;
+  -moz-scroll-behavior: smooth;
+  -ms-scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+               'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Better text rendering on Windows */
+  text-rendering: optimizeLegibility;
+}
+
+/* ========================================
+   Header & Navigation Styles
+   ======================================== */
+.site-header {
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 70%;
+  max-width: 300px;
+  height: 100vh;
+  background-color: var(--card);
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease;
+  z-index: 100;
+  padding-top: 4rem;
+}
+
+.main-nav.active {
+  right: 0;
+}
+
+.nav-list {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.nav-list li {
+  margin: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+  padding: 1rem 1.5rem;
+  width: 100%;
+  border-radius: 0;
+}
+
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 0.3s ease, left 0.3s ease;
+  display: none;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  background-color: rgba(10, 116, 218, 0.08);
+  color: var(--accent);
+}
+
+.nav-list a:hover::after,
+.nav-list a:focus::after {
+  width: 80%;
+  left: 10%;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 999;
+  padding: 0.5rem 1rem;
+  background-color: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* ========================================
+   Container & Layout Utilities
+   ======================================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ========================================
+   Typography & Headings
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ========================================
+   About Me Section
+   ======================================== */
+.about-me {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.about-me h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.about-me p {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ========================================
+   Projects Section
+   ======================================== */
+.projects {
+  padding: 3rem 1rem;
+}
+
+.projects h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+
+.project-card {
+  background-color: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  flex: 1 1 calc(33.333% - 2rem);
+  min-width: 280px;
+  max-width: 400px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 calc(33.333% - 2rem);
+  flex: 1 1 calc(33.333% - 2rem);
+}
+
+.project-card:hover,
+.project-card:focus {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  -webkit-transform: translateY(-8px);
+  -moz-transform: translateY(-8px);
+  -ms-transform: translateY(-8px);
+  -o-transform: translateY(-8px);
+  transform: translateY(-8px);
+}
+
+.project-figure {
+  margin: 0 0 1rem 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.project-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.4s ease;
+  -o-object-fit: cover;
+  object-fit: cover;
+  font-family: 'object-fit: cover;'; /* IE11 polyfill */
+}
+
+.project-card:hover .project-figure img {
+  transform: scale(1.05);
+  -webkit-transform: scale(1.05);
+  -moz-transform: scale(1.05);
+  -ms-transform: scale(1.05);
+  -o-transform: scale(1.05);
+  transform: scale(1.05);
+}
+
+.project-figure figcaption {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.project-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.project-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.project-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.project-link::before {
+  content: '→';
+  position: absolute;
+  left: -18px;
+  opacity: 0;
+  transition: opacity 0.3s ease, left 0.3s ease;
+}
+
+.project-link:hover::before,
+.project-link:focus::before {
+  opacity: 1;
+  left: -22px;
+}
+
+.project-link:hover,
+.project-link:focus {
+  color: #0860b8;
+  text-decoration: underline;
+}
+
+/* ========================================
+   Skills Section
+   ======================================== */
+.skills {
+  padding: 3rem 1rem;
+  background-color: var(--card);
+}
+
+.skills h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 800px;
+  margin: 0 auto;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+
+.skills-list li {
+  background-color: #eef2ff;
+  color: var(--text);
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+/* Icon using ::before pseudo-element */
+.skills-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.skills-list li:hover {
+  background-color: #dbeafe;
+  transform: translateY(-3px);
+  -webkit-transform: translateY(-3px);
+  -moz-transform: translateY(-3px);
+  -ms-transform: translateY(-3px);
+  -o-transform: translateY(-3px);
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   Contact Form Section
+   ======================================== */
+.contact {
+  padding: 3rem 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+#contactForm {
+  background-color: var(--card);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-row {
+  margin-bottom: 1.5rem;
+}
+
+.form-row label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+  -webkit-box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+  -moz-box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+}
+
+.form-row textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--accent);
+  color: white;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: #0860b8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 116, 218, 0.3);
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  -o-transform: translateY(-2px);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Visually hidden utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   Responsive Images & Media
+   ======================================== */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========================================
+   Mobile Navigation (Hamburger Menu)
+   ======================================== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 101;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--text);
+  margin: 5px 0;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+/* Hamburger animation when active */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ========================================
+   Enhanced Responsive Design
+   ======================================== */
+
+/* Tablet breakpoint */
+@media (max-width: 768px) {
+  /* Show hamburger menu */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Hide navigation by default on mobile */
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    max-width: 300px;
+    height: 100vh;
+    background-color: var(--card);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 100;
+    padding-top: 4rem;
+  }
+
+  .main-nav.active {
+    right: 0;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+  }
+
+  .nav-list li {
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-list a {
+    padding: 1rem 1.5rem;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .nav-list a::after {
+    display: none;
+  }
+
+  /* Overlay when menu is open */
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Adjust header layout */
+  .header-inner {
+    padding: 0.75rem 1rem;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  /* About Me adjustments */
+  .about-me {
+    padding: 2rem 1rem;
+  }
+
+  .about-me h2 {
+    font-size: 2rem;
+  }
+
+  .about-me p {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  /* Projects adjustments */
+  .projects {
+    padding: 2rem 1rem;
+  }
+
+  .projects-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: auto;
+  }
+
+  /* Skills adjustments */
+  .skills {
+    padding: 2rem 1rem;
+  }
+
+  .skills-list {
+    gap: 0.75rem;
+  }
+
+  /* Contact form adjustments */
+  .contact {
+    padding: 2rem 1rem;
+  }
+
+  #contactForm {
+    padding: 1.5rem;
+  }
+
+  /* Container padding */
+  .container {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 480px) {
+  /* Typography scaling */
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  /* Header */
+  .brand {
+    font-size: 1.125rem;
+  }
+
+  /* About Me */
+  .about-me h2 {
+    font-size: 1.75rem;
+  }
+
+  .about-me p {
+    font-size: 0.95rem;
+  }
+
+  /* Projects */
+  .project-card {
+    padding: 1.25rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.125rem;
+  }
+
+  /* Skills */
+  .skills-list li {
+    padding: 0.5rem 1rem;
+    padding-left: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .skills-list li::before {
+    font-size: 1rem;
+    left: 0.5rem;
+  }
+
+  /* Contact form */
+  .form-row input,
+  .form-row textarea {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+  }
+
+  /* Container */
+  .container {
+    padding: 1rem 0.75rem;
+  }
+
+  /* Navigation mobile adjustments */
+  .main-nav {
+    width: 85%;
+  }
+}
+
+/* Large screens optimization */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+
+  .projects-grid {
+    gap: 2.5rem;
+  }
+
+  .project-card {
+    flex: 1 1 calc(33.333% - 2.5rem);
+  }
+}
+
+/* Print styles */
+@media print {
+  .site-header,
+  .menu-toggle,
+  .nav-overlay,
+  .btn,
+  #contactForm {
+    display: none;
+  }
+
+  body {
+    background-color: white;
+    color: black;
+  }
+
+  .project-card,
+  .skills {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+/* ========================================
+   Cross-Browser Compatibility Enhancements
+   ======================================== */
+
+/* Normalize box-sizing across all browsers */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Fallback for browsers that don't support smooth scroll */
+  -webkit-scroll-behavior: smooth;
+  -moz-scroll-behavior: smooth;
+  -ms-scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+               'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Better text rendering on Windows */
+  text-rendering: optimizeLegibility;
+}
+
+/* ========================================
+   Flexbox with vendor prefixes
+   ======================================== */
+.header-inner,
+.main-nav,
+.nav-list,
+.projects-grid,
+.skills-list,
+.project-links {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.header-inner {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+
+.projects-grid,
+.skills-list {
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+
+.project-card {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 calc(33.333% - 2rem);
+  flex: 1 1 calc(33.333% - 2rem);
+}
+
+/* ========================================
+   Transform & Transitions with prefixes
+   ======================================== */
+.nav-list a::after,
+.project-card,
+.project-figure img,
+.btn,
+.skills-list li {
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover,
+.project-card:focus {
+  -webkit-transform: translateY(-8px);
+  -moz-transform: translateY(-8px);
+  -ms-transform: translateY(-8px);
+  -o-transform: translateY(-8px);
+  transform: translateY(-8px);
+}
+
+.project-card:hover .project-figure img {
+  -webkit-transform: scale(1.05);
+  -moz-transform: scale(1.05);
+  -ms-transform: scale(1.05);
+  -o-transform: scale(1.05);
+  transform: scale(1.05);
+}
+
+.btn:hover,
+.btn:focus {
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  -o-transform: translateY(-2px);
+  transform: translateY(-2px);
+}
+
+.skills-list li:hover {
+  -webkit-transform: translateY(-3px);
+  -moz-transform: translateY(-3px);
+  -ms-transform: translateY(-3px);
+  -o-transform: translateY(-3px);
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   Border Radius with prefixes
+   ======================================== */
+.project-card,
+.project-figure,
+.project-figure img,
+.skills-list li,
+#contactForm,
+.form-row input,
+.form-row textarea,
+.btn,
+.nav-list a {
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  border-radius: 8px;
+}
+
+/* ========================================
+   Box Shadow with prefixes
+   ======================================== */
+.site-header,
+.project-card,
+#contactForm {
+  -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  -moz-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.project-card:hover,
+.project-card:focus {
+  -webkit-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  -moz-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.btn:hover,
+.btn:focus {
+  -webkit-box-shadow: 0 4px 12px rgba(10, 116, 218, 0.3);
+  -moz-box-shadow: 0 4px 12px rgba(10, 116, 218, 0.3);
+  box-shadow: 0 4px 12px rgba(10, 116, 218, 0.3);
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  -webkit-box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+  -moz-box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+}
+
+/* ========================================
+   User Select (prevent text selection on UI elements)
+   ======================================== */
+.btn,
+.nav-list a,
+.menu-toggle {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* ========================================
+   Appearance normalization for form elements
+   ======================================== */
+.form-row input,
+.form-row textarea,
+.btn {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* ========================================
+   Sticky positioning with fallback
+   ======================================== */
+.site-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  /* Fallback for older browsers */
+  position: fixed;
+  width: 100%;
+}
+
+/* Modern browsers will override fixed with sticky */
+@supports (position: sticky) {
+  .site-header {
+    position: sticky;
+  }
+}
+
+/* ========================================
+   Grid fallback for older browsers
+   ======================================== */
+@supports not (display: grid) {
+  .projects-grid {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+  }
+}
+
+/* ========================================
+   CSS Custom Properties fallback
+   ======================================== */
+@supports not (--css: variables) {
+  body {
+    color: #0b1220;
+    background-color: #f7f8fb;
+  }
+  
+  .site-header {
+    background-color: #ffffff;
+  }
+  
+  .nav-list a:hover,
+  .project-link,
+  .btn {
+    color: #0a74da;
+  }
+  
+  .btn {
+    background-color: #0a74da;
+  }
+}
+
+/* ========================================
+   Object-fit for images (IE fallback)
+   ======================================== */
+.project-figure img {
+  -o-object-fit: cover;
+  object-fit: cover;
+  font-family: 'object-fit: cover;'; /* IE11 polyfill */
+}
+
+/* ========================================
+   Filter effects with prefixes
+   ======================================== */
+.project-card:hover .project-figure img {
+  -webkit-filter: brightness(1.1);
+  filter: brightness(1.1);
+}
+
+/* ========================================
+   Backdrop blur (where supported)
+   ======================================== */
+@supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+  .site-header {
+    background-color: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* ========================================
+   IE-specific fixes
+   ======================================== */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  /* IE10+ specific styles */
+  .projects-grid {
+    display: block;
+  }
+  
+  .project-card {
+    display: inline-block;
+    width: calc(33.333% - 2rem);
+    vertical-align: top;
+  }
+  
+  .site-header {
+    position: relative;
+  }
+}
+
+/* ========================================
+   Firefox-specific fixes
+   ======================================== */
+@-moz-document url-prefix() {
+  .form-row input,
+  .form-row textarea {
+    /* Better form rendering in Firefox */
+    background-clip: padding-box;
+  }
+}
+
+/* ========================================
+   Safari-specific fixes
+   ======================================== */
+@supports (-webkit-appearance: none) {
+  .form-row input[type="email"],
+  .form-row input[type="text"] {
+    /* Normalize input height in Safari */
+    line-height: normal;
+  }
+}
+
+/* ========================================
+   Print-friendly styles (cross-browser)
+   ======================================== */
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+  
+  img {
+    page-break-inside: avoid;
+  }
+  
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
